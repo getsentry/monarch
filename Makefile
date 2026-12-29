@@ -23,7 +23,7 @@ install:
 # ports), applies the mock schema/data, runs a real move via the CLI, asserts it landed in the
 # sink. Independent of `make up`/the dev stack; requires docker. See tests/.
 test:
-	uv run pytest tests/ -v
+	uv run --locked pytest tests/ -v
 
 # Snapshot and stream throughput, against an isolated pair on its own ports (bench/compose.yaml).
 # Volumes are destroyed either side so every run starts from an empty sink -- a warm cache flatters

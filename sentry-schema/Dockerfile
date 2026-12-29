@@ -40,14 +40,14 @@ RUN git init "$SENTRY_SRC" \
 
 WORKDIR /sentry
 
-# uv reads .python-version (3.13) and uv.lock; --frozen fails loudly if the lock drifted.
+# uv reads .python-version (3.13) and uv.lock; --locked fails loudly if the lock drifted.
 # --no-install-project installs only the locked dependencies (Sentry ships no build
 # backend); fast_editable then installs sentry itself, including its console scripts.
 # uv's wheel cache persists across rebuilds, so the deps that compile from source (libxmlsec,
 # etc.) are reused instead of rebuilt -- the bulk of this layer's cost when it does re-run.
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-install-project \
-    && uv run python -m tools.fast_editable --path .
+    uv sync --locked --no-install-project \
+    && uv run --locked python -m tools.fast_editable --path .
 
 # Put the venv's `sentry` console script on PATH for the entrypoint.
 ENV PATH="/sentry/.venv/bin:$PATH"
